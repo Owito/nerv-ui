@@ -1,5 +1,5 @@
 {
-  "name": "nerv-ui",
+  "name": "nerv-ui-css",
   "version": "1.0.0",
   "description": "Sistema de diseño de terminal con estética MAGI / Neon Genesis Evangelion. CSS puro, framework-agnóstico.",
   "main": "nerv-ui.css",

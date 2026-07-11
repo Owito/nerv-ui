@@ -19,7 +19,7 @@
 
 **o npm:**
 ```bash
-npm install nerv-ui
+npm install nerv-ui-css
 ```
 
 ## Uso rápido
