@@ -1,0 +1,31 @@
+{
+  "name": "nerv-ui",
+  "version": "1.0.0",
+  "description": "Sistema de diseño de terminal con estética MAGI / Neon Genesis Evangelion. CSS puro, framework-agnóstico.",
+  "main": "nerv-ui.css",
+  "style": "nerv-ui.css",
+  "files": [
+    "nerv-ui.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "css",
+    "design-system",
+    "ui",
+    "terminal",
+    "evangelion",
+    "nerv",
+    "magi",
+    "retro",
+    "crt",
+    "cyberpunk"
+  ],
+  "homepage": "https://owito.github.io/nerv-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Owito/nerv-ui.git"
+  },
+  "author": "Owito",
+  "license": "MIT"
+}

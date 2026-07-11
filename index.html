@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NERV UI — Sistema de diseño de terminal (estética MAGI)</title>
+  <meta name="description" content="NERV UI: sistema de diseño CSS con estética de terminal MAGI / Neon Genesis Evangelion. Tokens y componentes framework-agnósticos, MIT." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050503'/><text y='.9em' x='6' font-size='84' fill='%23FF7A18'>▲</text></svg>" />
+  <link rel="stylesheet" href="nerv-ui.css" />
+  <style>
+    /* estilos SOLO de esta página de demo (no forman parte de la librería) */
+    body { margin: 0; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    section { padding: 34px 0; border-bottom: 1px solid var(--nerv-line); }
+    h2.sec { font-size: 1.2rem; letter-spacing: 2px; color: var(--nerv-amber-hi); margin: 0 0 4px; }
+    p.sec { color: var(--nerv-amber-dim); font-size: .85rem; margin: 0 0 20px; }
+    .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+    .swatch { border: 1px solid var(--nerv-line); }
+    .swatch i { display: block; height: 46px; }
+    .swatch span { display: block; font-size: .66rem; padding: 6px 8px; color: var(--nerv-amber-dim); }
+    code.inl { color: var(--nerv-green); font-size: .82rem; }
+    pre { background: #070705; border: 1px solid var(--nerv-line); padding: 14px; overflow-x: auto; font-size: .8rem; color: var(--nerv-amber); }
+    .barbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+  </style>
+</head>
+<body class="nerv nerv-bg nerv-scanlines">
+
+  <div class="wrap">
+    <!-- Header -->
+    <header class="barbar">
+      <div style="font-weight:700;letter-spacing:3px;color:var(--nerv-amber-hi)">▲ NERV·UI</div>
+      <div class="row">
+        <span class="nerv-led">MAGI 3/3 ONLINE</span>
+        <span class="nerv-tag">v1.0.0</span>
+      </div>
+    </header>
+  </div>
+
+  <div class="nerv-hazard" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- Hero -->
+    <section style="text-align:center;border:none">
+      <div class="nerv-kicker">SISTEMA DE DISEÑO DE TERMINAL <span class="nerv-kata">ネルフ</span></div>
+      <h1 class="nerv-title">NERV UI</h1>
+      <p style="max-width:60ch;margin:0 auto;color:var(--nerv-amber);opacity:.85">
+        Tokens y componentes CSS con estética de la interfaz <b>MAGI</b> de <i>Neon Genesis Evangelion</i>.
+        Framework-agnóstico. Copia una hoja de estilos y listo.
+      </p>
+      <div class="row" style="justify-content:center;margin-top:22px">
+        <a class="nerv-btn" href="https://github.com/Owito/nerv-ui">▶ VER EN GITHUB</a>
+        <a class="nerv-btn--ghost" href="#componentes">COMPONENTES ↓</a>
+      </div>
+    </section>
+
+    <!-- Instalación -->
+    <section>
+      <h2 class="sec">INSTALACIÓN</h2>
+      <p class="sec">Vía CDN (jsDelivr, sirviendo el repo de GitHub) o copiando el archivo.</p>
+<pre>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/Owito/nerv-ui@main/nerv-ui.css"&gt;
+
+&lt;body class="nerv nerv-bg nerv-scanlines"&gt;
+  &lt;div class="nerv-panel nerv-panel--tagged" data-tag="MAGI"&gt;…&lt;/div&gt;
+&lt;/body&gt;</pre>
+    </section>
+
+    <!-- Tokens -->
+    <section>
+      <h2 class="sec">TOKENS (paleta)</h2>
+      <p class="sec">Variables CSS: <code class="inl">--nerv-amber</code>, <code class="inl">--nerv-red</code>, <code class="inl">--nerv-green</code>…</p>
+      <div class="grid3">
+        <div class="swatch"><i style="background:#FF7A18"></i><span>--nerv-amber · #FF7A18</span></div>
+        <div class="swatch"><i style="background:#FFB300"></i><span>--nerv-amber-hi · #FFB300</span></div>
+        <div class="swatch"><i style="background:#8a4d16"></i><span>--nerv-amber-dim · #8a4d16</span></div>
+        <div class="swatch"><i style="background:#F0321E"></i><span>--nerv-red · #F0321E</span></div>
+        <div class="swatch"><i style="background:#35FFA0"></i><span>--nerv-green · #35FFA0</span></div>
+        <div class="swatch"><i style="background:#0a0a07"></i><span>--nerv-panel · #0a0a07</span></div>
+      </div>
+    </section>
+
+    <!-- Componentes -->
+    <section id="componentes">
+      <h2 class="sec">PANELES</h2>
+      <p class="sec"><code class="inl">.nerv-panel</code> · con etiqueta: <code class="inl">.nerv-panel--tagged[data-tag]</code></p>
+      <div class="grid3">
+        <div class="nerv-panel">Panel simple biselado.</div>
+        <div class="nerv-panel nerv-panel--tagged" data-tag="PARÁMETROS">Panel con etiqueta en el borde.</div>
+        <div class="nerv-panel nerv-panel--tagged" data-tag="MAGI // VEREDICTO">
+          <div style="font-size:1.6rem;color:var(--nerv-amber-hi)">$12.240.000</div>
+          <div class="nerv-dim" style="font-size:.72rem">MEDIANA DE MERCADO</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">BOTONES · CAMPOS · LEDS · CHIPS</h2>
+      <div class="row" style="margin-bottom:16px">
+        <button class="nerv-btn">▶ TRANSMITIR</button>
+        <button class="nerv-btn--ghost">▸ CANCELAR</button>
+        <span class="nerv-led">ONLINE</span>
+        <span class="nerv-led nerv-led--warn">解析中</span>
+        <span class="nerv-led nerv-led--alert">ALERTA</span>
+        <span class="nerv-tag">A.T. FIELD</span>
+      </div>
+      <div style="max-width:340px">
+        <label class="nerv-label">▸ ROL / FUNCIÓN</label>
+        <select class="nerv-field"><option>Backend</option><option>Frontend</option><option>DevOps / Cloud</option></select>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">NODOS MAGI</h2>
+      <div class="grid3">
+        <div class="nerv-node"><b>MELCHIOR·1</b><small>Fuente de datos primaria</small><span class="nerv-led" style="margin-top:6px">ONLINE</span></div>
+        <div class="nerv-node"><b>BALTHASAR·2</b><small>Verificación cruzada</small><span class="nerv-led nerv-led--warn" style="margin-top:6px">解析中</span></div>
+        <div class="nerv-node"><b>CASPER·3</b><small>Consenso final</small><span class="nerv-led" style="margin-top:6px">ONLINE</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">ALERTAS (PATRÓN)</h2>
+      <p class="sec">Variantes: base (ámbar), <code class="inl">--blue</code> (alerta), <code class="inl">--green</code>.</p>
+      <div class="grid3">
+        <div class="nerv-alert nerv-alert--blue">
+          <div class="nerv-dim" style="font-size:.68rem;letter-spacing:2px">TU PATRÓN</div>
+          <div class="nerv-alert__title">⚠ PATRÓN AZUL</div>
+          <div style="font-size:.8rem">BAJO EL UMBRAL</div>
+        </div>
+        <div class="nerv-alert">
+          <div class="nerv-dim" style="font-size:.68rem;letter-spacing:2px">TU PATRÓN</div>
+          <div class="nerv-alert__title">PATRÓN NARANJA</div>
+          <div style="font-size:.8rem">DENTRO DE PARÁMETROS</div>
+        </div>
+        <div class="nerv-alert nerv-alert--green">
+          <div class="nerv-dim" style="font-size:.68rem;letter-spacing:2px">TU PATRÓN</div>
+          <div class="nerv-alert__title">PATRÓN VERDE</div>
+          <div style="font-size:.8rem">SOBRE EL UMBRAL</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">MEDIDOR (GAUGE)</h2>
+      <div class="nerv-gauge" style="max-width:520px">
+        <div class="nerv-gauge__track"><div class="nerv-gauge__marker" style="left:22%"></div></div>
+        <div class="nerv-gauge__scale"><span>BAJO UMBRAL</span><span>EN PARÁMETROS</span><span>SOBRE UMBRAL</span></div>
+      </div>
+    </section>
+
+    <section style="border:none">
+      <h2 class="sec">FRANJAS DE PELIGRO</h2>
+      <div class="nerv-hazard" style="margin-bottom:8px"></div>
+      <div class="nerv-hazard nerv-hazard--amber" style="margin-bottom:8px"></div>
+      <div class="nerv-hazard nerv-hazard--red"></div>
+    </section>
+  </div>
+
+  <div class="nerv-hazard" aria-hidden="true"></div>
+  <div class="wrap">
+    <footer style="padding:24px 0 50px;color:var(--nerv-amber-dim);font-size:.72rem">
+      ▲ <b>NERV UI</b> — MIT License · Homenaje fan-made a Neon Genesis Evangelion, no afiliado a sus titulares.
+      · <a href="https://github.com/Owito/nerv-ui">github.com/Owito/nerv-ui</a>
+    </footer>
+  </div>
+</body>
+</html>
