@@ -2,6 +2,9 @@
 
 **Sistema de diseño de terminal con estética MAGI** (inspirado en la interfaz de *Neon Genesis Evangelion*). Tokens + componentes en **CSS puro**, framework-agnóstico. Copia una hoja de estilos y listo — sin build, sin dependencias.
 
+[![npm](https://img.shields.io/npm/v/nerv-ui-css?color=FF7A18&label=nerv-ui-css)](https://www.npmjs.com/package/nerv-ui-css)
+[![license](https://img.shields.io/badge/license-MIT-8a4d16)](./LICENSE)
+
 🔴 **Demo en vivo:** https://owito.github.io/nerv-ui/
 
 Ámbar sobre negro, paneles biselados, franjas de peligro, LEDs de estado, nodos MAGI, alertas por "patrón" y scanlines CRT. Pensado para dashboards, paneles de datos, herramientas de dev y proyectos con carácter.
@@ -10,17 +13,21 @@
 
 ## Instalación
 
-**CDN (jsDelivr, sirve el repo de GitHub):**
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Owito/nerv-ui@main/nerv-ui.css">
-```
-
-**o copia el archivo** [`nerv-ui.css`](./nerv-ui.css) a tu proyecto.
-
-**o npm:**
+**npm:**
 ```bash
 npm install nerv-ui-css
 ```
+```css
+/* en tu CSS/JS */
+@import "nerv-ui-css";        /* o: import "nerv-ui-css"; en un bundler */
+```
+
+**CDN (jsDelivr, versión fijada — recomendado):**
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nerv-ui-css@1/nerv-ui.css">
+```
+
+**o copia el archivo** [`nerv-ui.css`](./nerv-ui.css) a tu proyecto — sin build, sin dependencias.
 
 ## Uso rápido
 
