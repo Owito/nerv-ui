@@ -1,5 +1,5 @@
 /*! ============================================================
- *  NERV UI · v1.0.0
+ *  NERV UI · v1.1.0
  *  Sistema de diseño de terminal (estética MAGI / Neon Genesis Evangelion).
  *  CSS puro, framework-agnóstico. MIT License.
  *  Homenaje fan-made — no afiliado a Khara/Gainax. Ver README.
@@ -11,7 +11,7 @@
   --nerv-panel:     #0a0a07;
   --nerv-amber:     #FF7A18;
   --nerv-amber-hi:  #FFB300;
-  --nerv-amber-dim: #8a4d16;
+  --nerv-amber-dim: #c07026;   /* 5,27:1 sobre el panel; hasta la 1.0 era #8a4d16 (2,98:1) */
   --nerv-red:       #F0321E;
   --nerv-green:     #35FFA0;
   --nerv-line:      rgba(255,122,24,.32);
@@ -29,7 +29,8 @@
   line-height: 1.5;
 }
 .nerv *, .nerv *::before, .nerv *::after { box-sizing: border-box; }
-.nerv a { color: var(--nerv-amber-hi); }
+/* :where() no suma especificidad: así un enlace con .nerv-btn conserva el color del botón. */
+:where(.nerv) a { color: var(--nerv-amber-hi); }
 .nerv ::selection { background: var(--nerv-amber); color: #000; }
 
 /* Fondo oscuro con rejilla hexagonal (A.T. Field). Aplica a body o a un contenedor. */
@@ -105,13 +106,20 @@
 }
 .nerv-btn:hover { background: var(--nerv-amber-hi); box-shadow: 0 0 22px rgba(255,179,0,.5); }
 .nerv-btn:disabled { opacity: .5; cursor: wait; }
+/* Funciona sola o junto a .nerv-btn. */
 .nerv-btn--ghost {
+  display: inline-block; cursor: pointer; font-family: var(--nerv-mono);
+  text-decoration: none; transition: .12s;
   background: transparent; color: var(--nerv-amber-hi);
   border: 1px solid var(--nerv-amber); font-weight: 400; letter-spacing: 1px;
   padding: 10px 16px; font-size: .85rem;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .nerv-btn--ghost:hover { background: var(--nerv-amber); color: #000; box-shadow: none; }
+.nerv-btn--ghost:disabled { opacity: .5; cursor: wait; }
+/* El bisel recorta el contorno del navegador: el foco de teclado se marca por dentro. */
+.nerv-btn:focus-visible { outline: 2px solid var(--nerv-bg); outline-offset: -5px; }
+.nerv-btn--ghost:focus-visible { outline: 2px solid var(--nerv-amber-hi); outline-offset: -5px; }
 
 /* ---------- Campos (input / select) ---------- */
 .nerv-field {
@@ -143,6 +151,29 @@
 }
 .nerv-node b { display: block; color: var(--nerv-amber-hi); letter-spacing: 2px; font-size: .82rem; }
 .nerv-node small { display: block; color: var(--nerv-amber-dim); font-size: .62rem; line-height: 1.3; margin-top: 4px; }
+/* Encendido: esa pieza está trabajando. Con --green, además, en verde. */
+.nerv-node--active { background: var(--nerv-amber); border-color: var(--nerv-amber); color: var(--nerv-bg); }
+.nerv-node--active.nerv-node--green { background: var(--nerv-green); border-color: var(--nerv-green); }
+.nerv-node--active b, .nerv-node--active small { color: inherit; }
+
+/* Trío MAGI: el primer nodo arriba y dos abajo, unidos por una línea. */
+.nerv-magi { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; }
+.nerv-magi > .nerv-node { z-index: 1; }
+.nerv-magi > .nerv-node:first-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+.nerv-magi::before, .nerv-magi::after { content: ''; position: absolute; }
+.nerv-magi::before { left: 25%; right: 25%; top: 50%; height: 16px; border: solid var(--nerv-amber); border-width: 1px 1px 0; }
+.nerv-magi::after { left: 50%; top: calc(50% - 16px); width: 1px; height: 16px; background: var(--nerv-amber); }
+
+/* ---------- Cuenta regresiva ---------- */
+/* Sin JS propio: tu código cambia el número y --nerv-progress (de 1 a 0). */
+.nerv-countdown { --nerv-progress: 1; color: var(--nerv-amber-hi); }
+.nerv-countdown__value { font-size: 2.3rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nerv-countdown__bar { height: 5px; margin-top: 8px; background: rgba(255,122,24,.16); }
+.nerv-countdown__bar::before {
+  content: ''; display: block; height: 100%; background: currentColor;
+  transform: scaleX(var(--nerv-progress)); transform-origin: left;
+}
+.nerv-countdown--urgent { color: var(--nerv-red); }
 
 /* ---------- Caja de alerta ---------- */
 .nerv-alert {

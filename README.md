@@ -56,7 +56,7 @@ Todos son variables CSS; sobrescríbelas para tematizar.
 | `--nerv-panel` | `#0a0a07` | Superficies |
 | `--nerv-amber` | `#FF7A18` | Color primario / texto |
 | `--nerv-amber-hi` | `#FFB300` | Énfasis / títulos |
-| `--nerv-amber-dim` | `#8a4d16` | Texto secundario |
+| `--nerv-amber-dim` | `#c07026` | Texto secundario |
 | `--nerv-red` | `#F0321E` | Alerta / "Patrón Azul" |
 | `--nerv-green` | `#35FFA0` | OK / hazard / acento |
 | `--nerv-line` | `rgba(255,122,24,.32)` | Bordes |
@@ -77,7 +77,9 @@ Todos son variables CSS; sobrescríbelas para tematizar.
 | `.nerv-btn` · `.nerv-btn--ghost` | Botones biselados |
 | `.nerv-field` · `.nerv-label` | Inputs / selects |
 | `.nerv-led` · `--warn` · `--alert` | Indicador de estado con glow |
-| `.nerv-node` | Tarjeta tipo nodo MAGI |
+| `.nerv-node` · `--active` · `--active --green` | Tarjeta tipo nodo MAGI; encendida cuando esa pieza trabaja |
+| `.nerv-magi` | Trío de nodos unidos: el primero arriba, dos abajo |
+| `.nerv-countdown` (`__value` / `__bar`) · `--urgent` | Cuenta regresiva; la barra sigue a `--nerv-progress` (de 1 a 0) |
 | `.nerv-alert` · `--blue` · `--green` | Caja de alerta por "patrón" |
 | `.nerv-gauge` (`__track` / `__marker` / `__scale`) | Medidor horizontal |
 | `.nerv-range` (`__track` / `__mid`) | Barra de rango P25–P75 |
@@ -85,12 +87,30 @@ Todos son variables CSS; sobrescríbelas para tematizar.
 | `.nerv-title` · `.nerv-kicker` · `.nerv-eyebrow` · `.nerv-kata` | Tipografía |
 | `.nerv-blink` | Utilidad de parpadeo (se desactiva con reduced-motion) |
 
+```html
+<!-- Tu código actualiza el número y --nerv-progress; no hay JS incluido. -->
+<div class="nerv-countdown" style="--nerv-progress:.62">
+  <span class="nerv-countdown__value">28</span>
+  <div class="nerv-countdown__bar"></div>
+</div>
+```
+
 Consulta [`index.html`](./index.html) para ejemplos de cada componente.
 
 ## Accesibilidad
 
 - Animaciones (scanlines, parpadeo) se **desactivan** con `prefers-reduced-motion: reduce`.
-- La paleta prioriza contraste ámbar-sobre-negro; verifica el contraste al re-tematizar.
+- Todos los colores de texto superan 4,5:1 sobre `--nerv-panel`; verifica el contraste al re-tematizar.
+- Los botones marcan el foco de teclado por dentro, porque el bisel recorta el contorno exterior.
+
+## Cambios
+
+**1.1.0** — No hay que cambiar nada para actualizar.
+- Nuevo: nodos encendidos (`.nerv-node--active`), trío `.nerv-magi` y cuenta regresiva `.nerv-countdown`.
+- Corregido: un enlace con `.nerv-btn` tomaba el color de los enlaces y no se leía.
+- Corregido: `.nerv-btn--ghost` sin `.nerv-btn` perdía la tipografía.
+- Corregido: los botones no mostraban bien el foco de teclado.
+- Cambia de aspecto: `--nerv-amber-dim` pasa de `#8a4d16` a `#c07026` para que el texto secundario se lea. Para volver al anterior: `:root { --nerv-amber-dim: #8a4d16; }`.
 
 ## Créditos y licencia
 
